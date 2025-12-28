@@ -1,14 +1,13 @@
 ---
-
-description: "Task list template for feature implementation"
+description: "Task list for Task Model Implementation following spec-driven development"
 ---
 
 # Tasks: Task Model Implementation
 
-**Input**: Design documents from `/specs/1-todo-app/`
-**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+**Input**: Design documents from `/specs/001-todo-app/`
+**Prerequisites**: plan.md (required), spec.md (required for user stories), analysis-report.md
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: Test-first approach required - all tests must be written before implementation and must fail initially
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -21,28 +20,7 @@ description: "Task list template for feature implementation"
 ## Path Conventions
 
 - **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
 - Paths shown below assume single project - adjust based on plan.md structure
-
-<!--
-  ============================================================================
-  IMPORTANT: The tasks below are SAMPLE TASKS for illustration purposes only.
-
-  The /sp.tasks command MUST replace these with actual tasks based on:
-  - User stories from spec.md (with their priorities P1, P2, P3...)
-  - Feature requirements from plan.md
-  - Entities from data-model.md
-  - Endpoints from contracts/
-
-  Tasks MUST be organized by user story so each story can be:
-  - Implemented independently
-  - Tested independently
-  - Delivered as an MVP increment
-
-  DO NOT keep these sample tasks in the generated tasks.md file.
-  ============================================================================
--->
 
 ## Constitution Compliance Requirements
 
@@ -58,9 +36,9 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize Python project with UV and Spec-Kit Plus dependencies
-- [ ] T003 [P] Configure linting and formatting tools for Python
+- [ ] T001 Create project structure per implementation plan in src/todo_app/
+- [ ] T002 Initialize Python project with UV and Spec-Kit Plus dependencies in pyproject.toml
+- [ ] T003 [P] Configure linting and formatting tools for Python in .pre-commit-config.yaml
 - [ ] T004 [P] Create README.md with setup instructions
 - [ ] T005 [P] Create QWEN.md with instructions for using Qwen
 
@@ -72,14 +50,12 @@ description: "Task list template for feature implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-Examples of foundational tasks (adjust based on your project):
-
-- [ ] T006 Create base Task model in src/todo_app/models/task.py with in-memory storage
+- [ ] T006 Create base Task model structure in src/todo_app/models/task.py with in-memory storage implementation
 - [ ] T007 [P] Implement TaskService in src/todo_app/services/task_service.py
 - [ ] T008 [P] Setup CLI interface in src/todo_app/cli/interface.py
-- [ ] T009 Configure error handling and validation
+- [ ] T009 Configure error handling and validation in src/todo_app/utils/
 - [ ] T010 Setup proper separation of concerns between components
-- [ ] T011 [P] Implement in-memory storage using list of dictionaries
+- [ ] T011 [P] Implement in-memory storage using list of dictionaries in src/todo_app/storage/
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -91,22 +67,22 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: The task model can be created with all required fields and properly stored in memory
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 (Test-First Approach Required) ⚠️
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 > **Constitution Requirement: All tests must be written before implementation**
 
-- [ ] T012 [P] [US1] Unit test for task creation in tests/unit/test_task.py
-- [ ] T013 [P] [US1] Integration test for task storage in tests/integration/test_task_storage.py
+- [ ] T012 [P] [US1] Write pytest tests for task creation based on spec acceptance criteria in tests/unit/test_task_model.spec.md
+- [ ] T013 [P] [US1] Write pytest tests for task storage in memory based on spec acceptance criteria in tests/unit/test_task_storage.spec.md
 
 ### Implementation for User Story 1
 
-- [ ] T014 [P] [US1] Create Task model in src/todo_app/models/task.py
-- [ ] T015 [P] [US1] Implement unique ID generation
-- [ ] T016 [US1] Implement datetime handling for created_at field
-- [ ] T017 [US1] Add validation for required fields
-- [ ] T018 [US1] Add logging for task creation operations
-- [ ] T019 [US1] Ensure in-memory storage works properly for this functionality
+- [ ] T014 [P] [US1] Implement Task model with id, title, description, completed, created_at fields in src/todo_app/models/task.py (implements task-model.spec.md)
+- [ ] T015 [P] [US1] Implement auto-generated unique ID functionality in src/todo_app/models/task.py (implements FR-002, FR-007)
+- [ ] T016 [US1] Implement datetime handling for created_at field with current timestamp in src/todo_app/models/task.py (implements FR-006, FR-008)
+- [ ] T017 [US1] Set default completed=False when creating new tasks in src/todo_app/models/task.py (implements FR-009)
+- [ ] T018 [US1] Add validation for required fields in src/todo_app/models/task.py
+- [ ] T019 [US1] Ensure in-memory storage works properly for this functionality in src/todo_app/storage/
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -118,26 +94,41 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: The task model allows reading and writing of all required properties
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 (Test-First Approach Required) ⚠️
 
 > **Constitution Requirement: All tests must be written before implementation**
 
-- [ ] T023 [P] [US2] Unit test for task property access in tests/unit/test_task_properties.py
-- [ ] T024 [P] [US2] Integration test for task updates in tests/integration/test_task_updates.py
+- [ ] T020 [P] [US2] Write pytest tests for task property access based on spec acceptance criteria in tests/unit/test_task_properties.spec.md
+- [ ] T021 [P] [US2] Write pytest tests for task updates based on spec acceptance criteria in tests/integration/test_task_updates.spec.md
 
 ### Implementation for User Story 2
 
-- [ ] T025 [P] [US2] Create getter methods for Task model in src/todo_app/models/task.py
-- [ ] T026 [US2] Implement setter methods for Task model
-- [ ] T027 [US2] Add validation for property updates
-- [ ] T028 [US2] Integrate with User Story 1 components
-- [ ] T029 [US2] Ensure in-memory storage works properly for this functionality
+- [ ] T022 [P] [US2] Create getter methods for Task model in src/todo_app/models/task.py (implements task-model.spec.md)
+- [ ] T023 [US2] Implement setter methods for Task model in src/todo_app/models/task.py (implements task-model.spec.md)
+- [ ] T024 [US2] Add validation for property updates in src/todo_app/models/task.py
+- [ ] T025 [US2] Integrate with User Story 1 components in src/todo_app/models/task.py
+- [ ] T026 [US2] Ensure in-memory storage works properly for this functionality in src/todo_app/storage/
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
 ---
 
-[Add more user story phases as needed, following the same pattern]
+## Phase 5: Pyodide Web Demo Implementation
+
+**Goal**: Deploy a browser-accessible version using Pyodide via GitHub Pages
+
+### Tests for Web Demo (Test-First Approach Required) ⚠️
+
+- [ ] T027 [P] Write integration tests for Pyodide compatibility in tests/integration/test_pyodide.spec.md
+- [ ] T028 [P] Write browser compatibility tests in tests/integration/test_browser.spec.md
+
+### Implementation for Web Demo
+
+- [ ] T029 Create index.html with Pyodide CDN in docs/index.html
+- [ ] T030 [P] Create JavaScript bridge between Pyodide and Python code in docs/main.js
+- [ ] T031 Implement HTML console interface in docs/index.html
+- [ ] T032 [P] Setup GitHub Pages deployment workflow in .github/workflows/pages.yml
+- [ ] T033 Test web version locally in browser
 
 ---
 
@@ -145,14 +136,14 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
-- [ ] TXXX Run quickstart.md validation
-- [ ] TXXX Verify proper error handling for all operations
-- [ ] TXXX Ensure all functionality works with in-memory storage
+- [ ] T034 [P] Documentation updates in docs/
+- [ ] T035 Code cleanup and refactoring
+- [ ] T036 Performance optimization across all stories
+- [ ] T037 [P] Additional unit tests (if requested) in tests/unit/
+- [ ] T038 Security hardening
+- [ ] T039 Run quickstart.md validation
+- [ ] T040 Verify proper error handling for all operations
+- [ ] T041 Ensure all functionality works with in-memory storage
 
 ---
 
@@ -165,12 +156,14 @@ Examples of foundational tasks (adjust based on your project):
 - **User Stories (Phase 3+)**: All depend on Foundational phase completion
   - User stories can then proceed in parallel (if staffed)
   - Or sequentially in priority order (P1 → P2 → P3)
+- **Web Demo (Phase 5)**: Depends on User Stories 1 and 2 completion
 - **Polish (Final Phase)**: Depends on all desired user stories being complete
 
 ### User Story Dependencies
 
 - **User Story 1 (P1)**: Can start after Foundational (Phase 2) - No dependencies on other stories
 - **User Story 2 (P1)**: Can start after Foundational (Phase 2) - May integrate with US1 but should be independently testable
+- **Web Demo (Phase 5)**: Depends on completion of User Stories 1 and 2
 
 ### Within Each User Story
 
@@ -194,13 +187,13 @@ Examples of foundational tasks (adjust based on your project):
 ## Parallel Example: User Story 1
 
 ```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Unit test for task creation in tests/unit/test_task.py"
-Task: "Integration test for task storage in tests/integration/test_task_storage.py"
+# Launch all tests for User Story 1 together (test-first approach):
+Task: "Write pytest tests for task creation based on spec acceptance criteria in tests/unit/test_task_model.spec.md"
+Task: "Write pytest tests for task storage in memory based on spec acceptance criteria in tests/unit/test_task_storage.spec.md"
 
-# Launch all models for User Story 1 together:
-Task: "Create Task model in src/todo_app/models/task.py"
-Task: "Implement unique ID generation"
+# Launch all implementation tasks for User Story 1 together:
+Task: "Implement Task model with id, title, description, completed, created_at fields in src/todo_app/models/task.py"
+Task: "Implement auto-generated unique ID functionality in src/todo_app/models/task.py"
 ```
 
 ---
@@ -220,7 +213,8 @@ Task: "Implement unique ID generation"
 1. Complete Setup + Foundational → Foundation ready
 2. Add User Story 1 → Test independently → Deploy/Demo (MVP!)
 3. Add User Story 2 → Test independently → Deploy/Demo
-4. Each story adds value without breaking previous stories
+4. Add Web Demo → Test in browser → Deploy to GitHub Pages
+5. Each story adds value without breaking previous stories
 
 ### Parallel Team Strategy
 
